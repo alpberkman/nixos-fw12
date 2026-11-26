@@ -6,19 +6,14 @@
     isNormalUser = true;
     description = "Alp Berkman";
     extraGroups = [ "networkmanager" "wheel" ];
-    # These move to home-manager (home/aber) in a later step.
-    packages = with pkgs; [
-      thunderbird
-      firefox
-      claude-code
-      vscode
-      git
-      st
-      tmux
-      htop
-      pcmanfm
-      ffmpeg mpv yt-dlp spotify
-      chromium arandr lxterminal anki
-    ];
+    # Packages live in home-manager: see home/aber/default.nix
+  };
+
+  # home-manager: per-user config (dotfiles, user programs), applied on nixos-rebuild.
+  home-manager = {
+    useGlobalPkgs = true;          # use the system's pkgs (incl. allowUnfree)
+    useUserPackages = true;        # install home.packages into the user profile
+    backupFileExtension = "hm-backup"; # rename clashing dotfiles instead of failing
+    users.aber = import ../home/aber;
   };
 }
