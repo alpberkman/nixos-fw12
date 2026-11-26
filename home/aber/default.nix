@@ -14,6 +14,7 @@
   # store, so edits in /etc/nixos/home/aber/utils apply without a rebuild.
   xdg.configFile."utils".source =
     config.lib.file.mkOutOfStoreSymlink "/etc/nixos/home/aber/utils";
+  home.sessionVariables.UTILS = "${config.xdg.configHome}/utils";
 
   home.packages = with pkgs; [
     thunderbird

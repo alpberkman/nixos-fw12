@@ -1,4 +1,0 @@
-#!/bin/sh
-
-#spotify
-obsidian

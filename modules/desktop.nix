@@ -11,7 +11,9 @@
   services.xserver.xkb = {
     layout = "us";
     variant = "";
+    options = "caps:swapescape";
   };
+  console.useXkbConfig = true;
 
   services.printing.enable = true;
 

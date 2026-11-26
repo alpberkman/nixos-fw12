@@ -11,7 +11,7 @@ let
   };
   utils = "${config.xdg.configHome}/utils"; # symlink to ./utils, see default.nix
   keys = "${utils}/keybindings";
-  apps = "${utils}/applications";
+  apps = "${utils}/applications.sh";
 
   # Workspaces 1..10; workspace 10 lives on the 0 key.
   workspaces = map toString (lib.range 1 10);
@@ -50,8 +50,8 @@ in
       # what's listed here exists.
       keybindings = {
         # Apps
-        "${mod}+Return" = "exec ${apps}/term.sh";
-        "${mod}+d" = "exec ${apps}/launcher.sh";
+        "${mod}+Return" = "exec ${apps} term";
+        "${mod}+d" = "exec ${apps} launcher";
         "${mod}+p" = "exec lxterminal -e tmux a";
         "${mod}+Shift+q" = "kill";
 
@@ -97,34 +97,34 @@ in
         "${mod}+r" = "mode resize";
 
         # Media keys
-        "XF86AudioMute" = "exec ${keys}/XF86AudioMute.sh";
-        "XF86AudioLowerVolume" = "exec ${keys}/XF86AudioLowerVolume.sh";
-        "XF86AudioRaiseVolume" = "exec ${keys}/XF86AudioRaiseVolume.sh";
-        "XF86AudioMicMute" = "exec ${keys}/XF86AudioMicMute.sh";
-        "XF86MonBrightnessDown" = "exec ${keys}/XF86MonBrightnessDown.sh";
-        "XF86MonBrightnessUp" = "exec ${keys}/XF86MonBrightnessUp.sh";
-        "XF86Display" = "exec ${keys}/XF86Display.sh";
-        "XF86WLAN" = "exec ${keys}/XF86WLAN.sh";
-        "XF86Tools" = "exec ${keys}/XF86Tools.sh";
-        "XF86Bluetooth" = "exec ${keys}/XF86Bluetooth.sh";
-        "XF86Favorites" = "exec ${keys}/XF86Favorites.sh";
-        "XF86Launch1" = "exec ${keys}/XF86Launch1.sh";
+        "XF86AudioMute" = "exec ${keys}/XF86.sh XF86AudioMute";
+        "XF86AudioLowerVolume" = "exec ${keys}/XF86.sh XF86AudioLowerVolume";
+        "XF86AudioRaiseVolume" = "exec ${keys}/XF86.sh XF86AudioRaiseVolume";
+        "XF86AudioMicMute" = "exec ${keys}/XF86.sh XF86AudioMicMute";
+        "XF86MonBrightnessDown" = "exec ${keys}/XF86.sh XF86MonBrightnessDown";
+        "XF86MonBrightnessUp" = "exec ${keys}/XF86.sh XF86MonBrightnessUp";
+        "XF86Display" = "exec ${keys}/XF86.sh XF86Display";
+        "XF86WLAN" = "exec ${keys}/XF86.sh XF86WLAN";
+        "XF86Tools" = "exec ${keys}/XF86.sh XF86Tools";
+        "XF86Bluetooth" = "exec ${keys}/XF86.sh XF86Bluetooth";
+        "XF86Favorites" = "exec ${keys}/XF86.sh XF86Favorites";
+        "XF86Launch1" = "exec ${keys}/XF86.sh XF86Launch1";
 
         # Bare F-keys (no modifier)
-        "F1" = "exec ${keys}/F1.sh";
-        "F2" = "exec ${keys}/F2.sh";
-        "F3" = "exec ${keys}/F3.sh";
+        "F1" = "exec ${keys}/FXX.sh F1";
+        "F2" = "exec ${keys}/FXX.sh F2";
+        "F3" = "exec ${keys}/FXX.sh F3";
         "F4" = "bar mode toggle";
-        "F5" = "exec ${keys}/F5.sh";
-        "F6" = "exec ${keys}/F6.sh";
-        "F7" = "exec ${keys}/F7.sh";
-        "F8" = "exec ${keys}/F8.sh";
-        "F9" = "exec ${keys}/F9.sh";
-        "F10" = "exec ${keys}/F10.sh";
-        "F11" = "exec ${keys}/F11.sh";
-        "F12" = "exec ${keys}/F12.sh";
-        "Print" = "exec ${keys}/Print.sh";
-        "End" = "exec ${keys}/End.sh";
+        "F5" = "exec ${keys}/FXX.sh F5";
+        "F6" = "exec ${keys}/FXX.sh F6";
+        "F7" = "exec ${keys}/FXX.sh F7";
+        "F8" = "exec ${keys}/FXX.sh F8";
+        "F9" = "exec ${keys}/FXX.sh F9";
+        "F10" = "exec ${keys}/FXX.sh F10";
+        "F11" = "exec ${keys}/FXX.sh F11";
+        "F12" = "exec ${keys}/FXX.sh F12";
+        "Print" = "exec ${utils}/applications.sh screenshot";
+        "End" = "exec ${utils}/applications.sh logout";
       } // switchToWorkspace // moveToWorkspace;
 
       modes.resize = {
@@ -141,12 +141,11 @@ in
         "${mod}+r" = "mode default";
       };
 
-      # Workspace bar only: no status text (no i3status).
       bars = [
         {
           position = "top";
           fonts = font; # home-manager's bar default is monospace 8
-          statusCommand = null;
+          statusCommand = "${pkgs.i3status}/bin/i3status -c ${pkgs.i3status}/etc/i3status.conf";
           trayOutput = null; # i3's default: tray (nm-applet, blueman) shown normally
         }
       ];
