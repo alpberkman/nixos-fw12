@@ -145,7 +145,7 @@ in
         {
           position = "top";
           fonts = font; # home-manager's bar default is monospace 8
-          statusCommand = "${pkgs.i3status}/bin/i3status -c ${pkgs.i3status}/etc/i3status.conf";
+          statusCommand = "i3status-weekday";
           trayOutput = null; # i3's default: tray (nm-applet, blueman) shown normally
         }
       ];

@@ -8,6 +8,8 @@
     ./bash.nix
     ./i3.nix
     ./dunst.nix
+    ./picom.nix
+    ./i3status.nix
   ];
 
   # ~/.config/utils: shell scripts called by i3 keybindings. Linked out of

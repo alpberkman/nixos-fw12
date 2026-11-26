@@ -3,8 +3,8 @@
 case "$1" in
   F1)  ;;
   F2)  xset dpms force off ;;
-  F3)  floaty.sh ;;
-  F4)  swallow-stash detach ;;
+  F3)  ;;
+  F4)  ;;
   F5)  $UTILS/applications.sh filemanager ;;
   F6)  $UTILS/applications.sh browser ;;
   F7)  $UTILS/applications.sh email ;;
