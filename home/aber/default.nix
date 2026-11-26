@@ -4,7 +4,16 @@
 {
   imports = [
     ./git.nix
+    ./tmux.nix
+    ./bash.nix
+    ./i3.nix
+    ./dunst.nix
   ];
+
+  # ~/.config/utils: shell scripts called by i3 keybindings. Linked out of
+  # store, so edits in /etc/nixos/home/aber/utils apply without a rebuild.
+  xdg.configFile."utils".source =
+    config.lib.file.mkOutOfStoreSymlink "/etc/nixos/home/aber/utils";
 
   home.packages = with pkgs; [
     thunderbird
@@ -12,11 +21,18 @@
     claude-code
     vscode
     st
-    tmux
     htop
-    pcmanfm
+    pcmanfm zip unzip
     ffmpeg mpv yt-dlp spotify
     chromium arandr lxterminal anki
+
+    pulseaudio
+    brightnessctl
+    playerctl
+    xfce4-screenshooter
+    pavucontrol
+    obsidian
+    skippy-xd
   ];
 
   # Same idea as system.stateVersion: the home-manager release this config

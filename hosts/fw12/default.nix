@@ -11,6 +11,7 @@
     ../../modules/networking.nix
     ../../modules/audio.nix
     ../../modules/desktop.nix
+    ../../modules/shell.nix
   ];
 
   networking.hostName = "fw12";
