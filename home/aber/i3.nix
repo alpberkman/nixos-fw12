@@ -10,7 +10,8 @@ let
     size = 12.0;
   };
   utils = "${config.xdg.configHome}/utils"; # symlink to ./utils, see default.nix
-  keys = "${utils}/keybindings";
+  xf86 = "${utils}/keybindings/XF86.sh";
+  fxx = "${utils}/keybindings/FXX.sh";
   apps = "${utils}/applications.sh";
 
   # Workspaces 1..10; workspace 10 lives on the 0 key.
@@ -52,7 +53,7 @@ in
         # Apps
         "${mod}+Return" = "exec ${apps} term";
         "${mod}+d" = "exec ${apps} launcher";
-        "${mod}+p" = "exec lxterminal -e tmux a";
+        "${mod}+p" = "exec st -f \"Terminess Nerd Font Mono:size=14\" -e tmux a";
         "${mod}+Shift+q" = "kill";
 
         # Focus (vim keys + arrows)
@@ -97,34 +98,34 @@ in
         "${mod}+r" = "mode resize";
 
         # Media keys
-        "XF86AudioMute" = "exec ${keys}/XF86.sh XF86AudioMute";
-        "XF86AudioLowerVolume" = "exec ${keys}/XF86.sh XF86AudioLowerVolume";
-        "XF86AudioRaiseVolume" = "exec ${keys}/XF86.sh XF86AudioRaiseVolume";
-        "XF86AudioMicMute" = "exec ${keys}/XF86.sh XF86AudioMicMute";
-        "XF86MonBrightnessDown" = "exec ${keys}/XF86.sh XF86MonBrightnessDown";
-        "XF86MonBrightnessUp" = "exec ${keys}/XF86.sh XF86MonBrightnessUp";
-        "XF86Display" = "exec ${keys}/XF86.sh XF86Display";
-        "XF86WLAN" = "exec ${keys}/XF86.sh XF86WLAN";
-        "XF86Tools" = "exec ${keys}/XF86.sh XF86Tools";
-        "XF86Bluetooth" = "exec ${keys}/XF86.sh XF86Bluetooth";
-        "XF86Favorites" = "exec ${keys}/XF86.sh XF86Favorites";
-        "XF86Launch1" = "exec ${keys}/XF86.sh XF86Launch1";
+        "XF86AudioMute" = "exec ${xf86} XF86AudioMute";
+        "XF86AudioLowerVolume" = "exec ${xf86} XF86AudioLowerVolume";
+        "XF86AudioRaiseVolume" = "exec ${xf86} XF86AudioRaiseVolume";
+        "XF86AudioMicMute" = "exec ${xf86} XF86AudioMicMute";
+        "XF86MonBrightnessDown" = "exec ${xf86} XF86MonBrightnessDown";
+        "XF86MonBrightnessUp" = "exec ${xf86} XF86MonBrightnessUp";
+        "XF86Display" = "exec ${xf86} XF86Display";
+        "XF86WLAN" = "exec ${xf86} XF86WLAN";
+        "XF86Tools" = "exec ${xf86} XF86Tools";
+        "XF86Bluetooth" = "exec ${xf86} XF86Bluetooth";
+        "XF86Favorites" = "exec ${xf86} XF86Favorites";
+        "XF86Launch1" = "exec ${xf86} XF86Launch1";
 
         # Bare F-keys (no modifier)
-        "F1" = "exec ${keys}/FXX.sh F1";
-        "F2" = "exec ${keys}/FXX.sh F2";
-        "F3" = "exec ${keys}/FXX.sh F3";
+        "F1" = "exec ${fxx} F1";
+        "F2" = "exec ${fxx} F2";
+        "F3" = "exec ${fxx} F3";
         "F4" = "bar mode toggle";
-        "F5" = "exec ${keys}/FXX.sh F5";
-        "F6" = "exec ${keys}/FXX.sh F6";
-        "F7" = "exec ${keys}/FXX.sh F7";
-        "F8" = "exec ${keys}/FXX.sh F8";
-        "F9" = "exec ${keys}/FXX.sh F9";
-        "F10" = "exec ${keys}/FXX.sh F10";
-        "F11" = "exec ${keys}/FXX.sh F11";
-        "F12" = "exec ${keys}/FXX.sh F12";
-        "Print" = "exec ${utils}/applications.sh screenshot";
-        "End" = "exec ${utils}/applications.sh logout";
+        "F5" = "exec ${fxx} F5";
+        "F6" = "exec ${fxx} F6";
+        "F7" = "exec ${fxx} F7";
+        "F8" = "exec ${fxx} F8";
+        "F9" = "exec ${fxx} F9";
+        "F10" = "exec ${fxx} F10";
+        "F11" = "exec ${fxx} F11";
+        "F12" = "exec ${fxx} F12";
+        "Print" = "exec ${apps} screenshot";
+        "End" = "exec ${apps} logout";
       } // switchToWorkspace // moveToWorkspace;
 
       modes.resize = {

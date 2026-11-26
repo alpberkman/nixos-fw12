@@ -10,6 +10,8 @@
     ./dunst.nix
     ./picom.nix
     ./i3status.nix
+    ./dropbox.nix
+    ./mime.nix
   ];
 
   # ~/.config/utils: shell scripts called by i3 keybindings. Linked out of
@@ -18,24 +20,34 @@
     config.lib.file.mkOutOfStoreSymlink "/etc/nixos/home/aber/utils";
   home.sessionVariables.UTILS = "${config.xdg.configHome}/utils";
 
-  home.packages = with pkgs; [
-    thunderbird
-    firefox
-    claude-code
-    vscode
-    st
-    htop
-    pcmanfm zip unzip
-    ffmpeg mpv yt-dlp spotify
-    chromium arandr lxterminal anki
+  services.polkit-gnome.enable = true;
 
-    pulseaudio
-    brightnessctl
-    playerctl
-    xfce4-screenshooter
-    pavucontrol
-    obsidian
-    skippy-xd
+  home.packages = with pkgs; [
+    # Apps
+    firefox chromium thunderbird
+    obsidian anki spotify
+    vscode claude-code
+
+    # Terminal
+    st
+
+    # Files, documents, images
+    pcmanfm file-roller ffmpegthumbnailer
+    zathura poppler-utils
+    feh imagemagick
+
+    # Media
+    mpv ffmpeg yt-dlp
+
+    # Desktop helpers
+    pulseaudio pavucontrol
+    brightnessctl playerctl
+    maim xdotool xclip
+    skippy-xd arandr
+
+    # Command-line tools
+    htop curl wget tree rsync zip unzip
+    xev xkill
   ];
 
   # Same idea as system.stateVersion: the home-manager release this config
