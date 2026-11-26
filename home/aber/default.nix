@@ -12,6 +12,7 @@
     ./i3status.nix
     ./dropbox.nix
     ./mime.nix
+    ./theme.nix
   ];
 
   # ~/.config/utils: shell scripts called by i3 keybindings. Linked out of

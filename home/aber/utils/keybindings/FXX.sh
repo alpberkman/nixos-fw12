@@ -1,7 +1,7 @@
 #!/bin/sh
 
 case "$1" in
-  F1)  ;;
+  F1)  autorandr --change ;;
   F2)  xset dpms force off ;;
   F3)  ;;
   F4)  ;;
