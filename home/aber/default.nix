@@ -2,12 +2,15 @@
 { config, pkgs, ... }:
 
 {
+  imports = [
+    ./git.nix
+  ];
+
   home.packages = with pkgs; [
     thunderbird
     firefox
     claude-code
     vscode
-    git
     st
     tmux
     htop
