@@ -15,6 +15,18 @@
   };
   console.useXkbConfig = true;
 
+  services.keyd = {
+    enable = true;
+    keyboards.mk321bt = {
+      ids = [ "245a:8276" ];
+      settings.main = {
+        a = "space";
+        b = "1";
+        c = "r";
+      };
+    };
+  };
+
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
@@ -43,7 +55,6 @@
   services.gnome.gnome-keyring.enable = true;
   programs.dconf.enable = true;
 
-  # Browsers and Electron apps read the dark-mode preference through the portal.
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];

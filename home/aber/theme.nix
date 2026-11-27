@@ -3,7 +3,6 @@
 {
   gtk = {
     enable = true;
-    colorScheme = "dark";
     theme = {
       name = "Greybird";
       package = pkgs.greybird;
@@ -13,6 +12,8 @@
       package = pkgs.elementary-xfce-icon-theme;
     };
   };
+
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
   qt = {
     enable = true;

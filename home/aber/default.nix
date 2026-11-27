@@ -48,6 +48,7 @@
 
     # Command-line tools
     htop curl wget tree rsync zip unzip
+    python3
     xev xkill
   ];
 
