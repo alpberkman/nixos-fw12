@@ -3,6 +3,12 @@
 
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.auto-optimise-store = true;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
   nixpkgs.config.allowUnfree = true;
 
   # Lets prebuilt (non-Nix) binaries find a dynamic linker and libraries.

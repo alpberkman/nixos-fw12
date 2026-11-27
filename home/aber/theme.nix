@@ -3,6 +3,7 @@
 {
   gtk = {
     enable = true;
+    colorScheme = "dark";
     theme = {
       name = "Greybird";
       package = pkgs.greybird;

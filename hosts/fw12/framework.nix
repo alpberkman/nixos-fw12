@@ -18,6 +18,15 @@
   services.thermald.enable = true;
   powerManagement.enable = true;
 
+  systemd.services.battery-charge-limit = {
+    description = "Limit battery charging to 80%";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.framework-tool}/bin/framework_tool --charge-limit 80";
+    };
+  };
+
   # Weekly TRIM for the NVMe SSD.
   services.fstrim.enable = true;
 

@@ -41,6 +41,14 @@
 
   services.gvfs.enable = true;
   services.gnome.gnome-keyring.enable = true;
+  programs.dconf.enable = true;
+
+  # Browsers and Electron apps read the dark-mode preference through the portal.
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.common.default = "gtk";
+  };
 
   services.printing = {
     enable = true;

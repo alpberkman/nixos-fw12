@@ -18,6 +18,7 @@
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Latest kernel: this CPU (Intel Core Series 3) is new and needs recent drivers.
