@@ -13,6 +13,7 @@
     ./dropbox.nix
     ./mime.nix
     ./theme.nix
+    ./nvim.nix
   ];
 
   # ~/.config/utils: shell scripts called by i3 keybindings. Linked out of
@@ -27,6 +28,7 @@
     # Apps
     firefox chromium thunderbird
     obsidian anki spotify
+    libreoffice
     vscode claude-code
 
     # Terminal
@@ -49,6 +51,7 @@
     # Command-line tools
     htop curl wget tree rsync zip unzip
     python3
+    jq ripgrep
     xev xkill
   ];
 

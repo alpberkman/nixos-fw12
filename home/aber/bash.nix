@@ -16,6 +16,7 @@
       "..." = "cd ../..";
       shade = "shade --key q --ctrl --shift";
       screenoff = "xset dpms force off";
+      nix-flake-update = "cd /etc/nixos && nix flake update";
     };
     # Prompt is system-wide (also for root): see modules/shell.nix
   };
