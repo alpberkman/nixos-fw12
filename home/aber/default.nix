@@ -54,6 +54,7 @@
     python3
     jq ripgrep
     texliveFull
+    gnumake cmake gcc gdb pkg-config
     xev xkill
   ];
 
