@@ -1,7 +1,7 @@
 #!/bin/sh
 
 case "$1" in
-  browser)       firefox ;;
+  browser)       chromium ;;
   email)         thunderbird ;;
   filemanager)   pcmanfm "$HOME" --new-win --daemon-mode ;;
   launcher)      dmenu_run -fn "Terminess Nerd Font Mono-14" ;;
