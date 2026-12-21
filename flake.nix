@@ -8,13 +8,21 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    stopwatch = {
+      url = "github:alpberkman/stopwatch";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }: {
+  outputs = { self, nixpkgs, home-manager, stopwatch, ... }: {
     nixosConfigurations.fw12 = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/fw12
         home-manager.nixosModules.home-manager
+        {
+          home-manager.users.aber.home.packages = [ stopwatch.packages.x86_64-linux.default ];
+        }
       ];
     };
   };
