@@ -13,15 +13,27 @@
       url = "github:alpberkman/stopwatch";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    swallow = {
+      url = "github:alpberkman/swallow";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, stopwatch, ... }: {
+  outputs = { self, nixpkgs, home-manager, stopwatch, swallow, ... }: {
     nixosConfigurations.fw12 = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/fw12
         home-manager.nixosModules.home-manager
         {
-          home-manager.users.aber.home.packages = [ stopwatch.packages.x86_64-linux.default ];
+          home-manager.users.aber.home.packages = [
+            stopwatch.packages.x86_64-linux.default
+            swallow.packages.x86_64-linux.default
+          ];
+          home-manager.users.aber.programs.bash.initExtra = ''
+            SWALLOW_APPS=(pcmanfm zathura feh mpv)
+            source ${swallow.packages.x86_64-linux.default}/share/swallow/shell-integration.sh
+          '';
         }
       ];
     };
