@@ -33,6 +33,34 @@
     noto-fonts-color-emoji
   ];
 
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5 = {
+      addons = with pkgs; [
+        fcitx5-gtk
+        fcitx5-mozc
+        fcitx5-hangul
+        qt6Packages.fcitx5-chinese-addons
+      ];
+      settings = {
+        inputMethod = {
+          GroupOrder."0" = "Default";
+          "Groups/0" = {
+            Name = "Default";
+            "Default Layout" = "us";
+            DefaultIM = "hangul";
+          };
+          "Groups/0/Items/0".Name = "keyboard-us";
+          "Groups/0/Items/1".Name = "hangul";
+          "Groups/0/Items/2".Name = "pinyin";
+          "Groups/0/Items/3".Name = "mozc";
+        };
+      };
+    };
+  };
+  services.xserver.desktopManager.runXdgAutostartIfNone = true;
+
   services.autorandr.enable = true;
 
   # The autorandr module only reacts to hotplug and resume, not to the lid.
