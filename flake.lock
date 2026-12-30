@@ -23,11 +23,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798067562,
-        "narHash": "sha256-A6OQcR0uixYqRPYj4NhukmyBaryzfQWWkq9LRHEUMyI=",
+        "lastModified": 1798513766,
+        "narHash": "sha256-XiRp5S4htb6nDSnyiYu9oKUSKM9ab2x7zB8jEEf5zdw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "90465a9eff07498f9617c2a97f2a048a421ea0e7",
+        "rev": "404a3a3e461a61a380b1aea9655c4bf1012e4b01",
         "type": "github"
       },
       "original": {
@@ -41,8 +41,29 @@
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "shade": "shade",
         "stopwatch": "stopwatch",
         "swallow": "swallow"
+      }
+    },
+    "shade": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798642429,
+        "narHash": "sha256-Is4PFvLh7YGIcHZuQrEOsuYauyHeXC7xEtn2C++KCwc=",
+        "owner": "alpberkman",
+        "repo": "shade",
+        "rev": "2d95005d1837787df85f3212f35fa5a19cb65655",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alpberkman",
+        "repo": "shade",
+        "type": "github"
       }
     },
     "stopwatch": {

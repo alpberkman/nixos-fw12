@@ -14,7 +14,7 @@
       ll = "ls -l";
       la = "ls -A";
       "..." = "cd ../..";
-      shade = "shade --key q --ctrl --shift";
+      shade = "shade --quit-key ctrl+shift+q";
       screenoff = "xset dpms force off";
       nix-flake-update = "cd /etc/nixos && nix flake update";
     };

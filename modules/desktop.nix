@@ -56,6 +56,7 @@
           "Groups/0/Items/2".Name = "pinyin";
           "Groups/0/Items/3".Name = "mozc";
         };
+        globalOptions.Hotkey.AltTriggerKeys = "";
       };
     };
   };

@@ -27,9 +27,9 @@
 
   home.packages = with pkgs; [
     # Apps
-    firefox chromium thunderbird
+    firefox chromium tor-browser thunderbird
     obsidian anki spotify
-    libreoffice
+    libreoffice calibre
     vscode claude-code
 
     # Terminal

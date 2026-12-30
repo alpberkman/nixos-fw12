@@ -18,9 +18,14 @@
       url = "github:alpberkman/swallow";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    shade = {
+      url = "github:alpberkman/shade";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, stopwatch, swallow, ... }: {
+  outputs = { self, nixpkgs, home-manager, stopwatch, swallow, shade, ... }: {
     nixosConfigurations.fw12 = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/fw12
@@ -29,6 +34,7 @@
           home-manager.users.aber.home.packages = [
             stopwatch.packages.x86_64-linux.default
             swallow.packages.x86_64-linux.default
+            shade.packages.x86_64-linux.default
           ];
           home-manager.users.aber.programs.bash.initExtra = ''
             SWALLOW_APPS=(pcmanfm zathura feh mpv)
